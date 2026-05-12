@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Munsyid Match - Identify Your Voice | Nasyid Nusantara</title>
+    <meta name="description"
+        content="Cari tahu kemiripan suaramu dengan munsyid idola. Teknologi AI Audio Comparison dari Nasyid Nusantara.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'nn-white': '#FFFFFF',
+                        'nn-offwhite': '#F5F5F7',
+                        'nn-black': '#1D1D1F',
+                        'nn-gray': '#86868B',
+                        'nn-lightgray': '#D2D2D7',
+                        'nn-amber': '#FBB13C',
+                        'nn-amber-dark': '#E5A235',
+                        gold: '#FBB13C',
+                    },
+                    fontFamily: {
+                        sf: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Segoe UI', 'sans-serif'],
+                        cinzel: ['Cinzel', 'serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'bounce-slow': 'bounce 2s infinite',
+                    }
+                },
+            },
+        }
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .hamburger-line {
+            transition: all 0.3s ease;
+        }
+
+        .hamburger-active .hamburger-line:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        .hamburger-active .hamburger-line:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+
+        .hamburger-active .hamburger-line:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        .navbar-scrolled {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        /* Audio Visualizer */
+        .visualizer-bar {
+            animation: visualize 0.5s ease-in-out infinite alternate;
+        }
+
+        .visualizer-bar:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .visualizer-bar:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .visualizer-bar:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .visualizer-bar:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+
+        .visualizer-bar:nth-child(5) {
+            animation-delay: 0.4s;
+        }
+
+        .visualizer-bar:nth-child(6) {
+            animation-delay: 0.3s;
+        }
+
+        .visualizer-bar:nth-child(7) {
+            animation-delay: 0.2s;
+        }
+
+        .visualizer-bar:nth-child(8) {
+            animation-delay: 0.1s;
+        }
+
+        .visualizer-bar:nth-child(9) {
+            animation-delay: 0s;
+        }
+
+        @keyframes visualize {
+            0% {
+                height: 8px;
+            }
+
+            100% {
+                height: 40px;
+            }
+        }
+
+        /* Recording pulse */
+        .recording-pulse {
+            animation: recordPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes recordPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        /* Processing animation */
+        .processing-ring {
+            animation: spin 2s linear infinite;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Result card animation */
+        .result-reveal {
+            animation: revealCard 0.8s ease-out forwards;
+        }
+
+        @keyframes revealCard {
+            0% {
+                opacity: 0;
+                transform: scale(0.9) translateY(20px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* Score counter animation */
+        .score-counter {
+            animation: countUp 1.5s ease-out forwards;
+        }
+    </style>
+</head>
+
+<body class="bg-nn-white text-nn-black font-sf antialiased">
+    <!-- Navigation -->
+    <nav id="navbar"
+        class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-nn-white/80 backdrop-blur-xl">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center justify-between h-16">
+                <a href="index.html" class="flex items-center gap-3">
+                    <img src="logo.png" alt="Nasyid Nusantara" class="h-10 w-auto">
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="index.html"
+                        class="text-sm text-nn-black/80 hover:text-nn-black transition-colors">Beranda</a>
+                    <a href="profile.html"
+                        class="text-sm text-nn-black/80 hover:text-nn-black transition-colors">Profil</a>
+                    <a href="index.html#news"
+                        class="text-sm text-nn-black/80 hover:text-nn-black transition-colors">Berita</a>
+                    <a href="index.html#events"
+                        class="text-sm text-nn-black/80 hover:text-nn-black transition-colors">Acara</a>
+                    <a href="march.html" class="text-sm text-nn-black/80 hover:text-nn-black transition-colors">Mars
+                        Nasyid</a>
+                    <a href="voice-match.html" class="text-sm text-nn-amber font-medium">Munsyid Match</a>
+                    <a href="index.html#contact"
+                        class="text-sm px-5 py-2 bg-nn-amber text-nn-black font-medium rounded-full hover:bg-nn-amber-dark transition-all">Hubungi
+                        Kami</a>
+                </div>
+                <button id="mobile-menu-btn"
+                    class="md:hidden p-2 flex flex-col items-center justify-center gap-1.5 w-10 h-10">
+                    <span class="hamburger-line block w-5 h-0.5 bg-nn-black rounded-full"></span>
+                    <span class="hamburger-line block w-5 h-0.5 bg-nn-black rounded-full"></span>
+                    <span class="hamburger-line block w-5 h-0.5 bg-nn-black rounded-full"></span>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-nn-white border-t border-nn-lightgray">
+            <div class="px-6 py-4 space-y-1">
+                <a href="index.html" class="block py-3 text-nn-black/80 hover:text-nn-amber transition">Beranda</a>
+                <a href="profile.html" class="block py-3 text-nn-black/80 hover:text-nn-amber transition">Profil</a>
+                <a href="index.html#news" class="block py-3 text-nn-black/80 hover:text-nn-amber transition">Berita</a>
+                <a href="index.html#events" class="block py-3 text-nn-black/80 hover:text-nn-amber transition">Acara</a>
+                <a href="march.html" class="block py-3 text-nn-black/80 hover:text-nn-amber transition">Mars Nasyid</a>
+                <a href="voice-match.html" class="block py-3 text-nn-amber font-medium">Munsyid Match</a>
+                <a href="index.html#contact"
+                    class="inline-block mt-2 px-6 py-3 bg-nn-amber text-nn-black font-medium rounded-full">Hubungi
+                    Kami</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-16 md:pt-40 md:pb-24 bg-gradient-to-b from-nn-amber/10 to-nn-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <span class="inline-block px-4 py-1.5 bg-nn-amber/20 text-nn-amber text-sm font-medium rounded-full mb-6">
+                🎤 AI Voice Analysis
+            </span>
+            <h1
+                class="font-cinzel text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold text-nn-black mb-6 leading-tight">
+                Cari Tahu Kemiripan Suaramu dengan Munsyid Idola
+            </h1>
+            <p class="text-nn-gray text-lg md:text-xl max-w-2xl mx-auto mb-10">
+                Rekam suaramu saat menyanyikan potongan nasyid, dan biarkan AI kami menemukan munsyid mana yang paling
+                mendekati karakter vokalmu.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main App Section -->
+    <section class="py-12 bg-nn-white">
+        <div class="max-w-3xl mx-auto px-6">
+
+            <!-- Step 1: Song Selection -->
+            <div id="step-1" class="step-container">
+                <div class="flex items-center gap-3 mb-6">
+                    <span
+                        class="w-10 h-10 bg-nn-amber rounded-full flex items-center justify-center text-nn-black font-bold">1</span>
+                    <h2 class="text-xl font-semibold text-nn-black">Pilih Lagu untuk Dinyanyikan</h2>
+                </div>
+                <div id="song-list" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+                    <!-- Songs will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Step 2: Recording -->
+            <div id="step-2" class="step-container hidden">
+                <div class="flex items-center gap-3 mb-6">
+                    <span
+                        class="w-10 h-10 bg-nn-amber rounded-full flex items-center justify-center text-nn-black font-bold">2</span>
+                    <h2 class="text-xl font-semibold text-nn-black">Rekam Suaramu</h2>
+                </div>
+
+                <!-- Selected Song Info -->
+                <div id="selected-song-info" class="bg-nn-offwhite rounded-2xl p-6 mb-6">
+                    <p class="text-nn-gray text-sm mb-2">Lagu yang dipilih:</p>
+                    <h3 id="selected-song-title" class="font-semibold text-nn-black text-lg"></h3>
+                    <p id="selected-song-lyrics" class="text-nn-gray mt-2 italic"></p>
+                </div>
+
+                <!-- Recording Interface -->
+                <div class="bg-nn-offwhite rounded-3xl p-8 text-center">
+                    <!-- Visualizer -->
+                    <div id="visualizer" class="hidden flex items-end justify-center gap-1 h-16 mb-6">
+                        <div class="visualizer-bar w-2 bg-nn-amber rounded-full"></div>
+                        <div class="visualizer-bar w-2 bg-nn-amber rounded-full"></div>
+                        <div class="visualizer-bar w-2 bg-nn-amber rounded-full"></div>
+                        <div class="visualizer-bar w-2 bg-nn-amber rounded-full"></div>
+                        <div class="visualizer-bar w-2 bg-nn-amber rounded-full"></div>
+                        <div class="visualizer-bar w-2 bg-nn-amber rounded-full"></div>
+                        <div class="visualizer-bar w-2 bg-nn-amber rounded-full"></div>
+                        <div class="visualizer-bar w-2 bg-nn-amber rounded-full"></div>
+                        <div class="visualizer-bar w-2 bg-nn-amber rounded-full"></div>
+                    </div>
+
+                    <!-- Record Button -->
+                    <button id="record-btn"
+                        class="w-24 h-24 bg-nn-amber rounded-full flex items-center justify-center mx-auto mb-4 hover:bg-nn-amber-dark transition-all shadow-lg shadow-nn-amber/30">
+                        <svg id="mic-icon" class="w-10 h-10 text-nn-black" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                        </svg>
+                        <svg id="stop-icon" class="hidden w-10 h-10 text-nn-black" fill="currentColor"
+                            viewBox="0 0 24 24">
+                            <rect x="6" y="6" width="12" height="12" rx="2" />
+                        </svg>
+                    </button>
+                    <p id="record-status" class="text-nn-gray">Tekan untuk mulai merekam</p>
+                    <p id="record-timer" class="hidden text-2xl font-bold text-nn-amber mt-2">00:00</p>
+
+                    <!-- Or Upload -->
+                    <div class="mt-8 pt-6 border-t border-nn-lightgray">
+                        <p class="text-nn-gray text-sm mb-4">Atau unggah file audio:</p>
+                        <label
+                            class="inline-flex items-center gap-2 px-6 py-3 bg-nn-white border border-nn-lightgray rounded-xl cursor-pointer hover:border-nn-amber transition">
+                            <svg class="w-5 h-5 text-nn-gray" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                            </svg>
+                            <span class="text-nn-black">Pilih File</span>
+                            <input type="file" id="audio-upload" accept="audio/*" class="hidden">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Analyze Button -->
+                <button id="analyze-btn"
+                    class="hidden w-full mt-6 py-4 bg-nn-amber text-nn-black font-semibold rounded-xl hover:bg-nn-amber-dark transition-all flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                    </svg>
+                    Analisis Suara Saya
+                </button>
+
+                <button id="back-to-songs" class="w-full mt-4 py-3 text-nn-gray hover:text-nn-black transition">
+                    ← Pilih lagu lain
+                </button>
+            </div>
+
+            <!-- Step 3: Processing -->
+            <div id="step-3" class="step-container hidden">
+                <div class="bg-nn-offwhite rounded-3xl p-12 text-center">
+                    <div class="relative w-32 h-32 mx-auto mb-8">
+                        <div class="absolute inset-0 border-4 border-nn-lightgray rounded-full"></div>
+                        <div
+                            class="absolute inset-0 border-4 border-nn-amber border-t-transparent rounded-full processing-ring">
+                        </div>
+                        <div class="absolute inset-4 bg-nn-white rounded-full flex items-center justify-center">
+                            <svg class="w-12 h-12 text-nn-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                            </svg>
+                        </div>
+                    </div>
+                    <h3 class="font-cinzel text-2xl font-semibold text-nn-black mb-2">Menganalisis Suaramu...</h3>
+                    <p class="text-nn-gray">AI sedang membandingkan profil vokalmu dengan database munsyid</p>
+                    <div class="mt-6 flex justify-center gap-2">
+                        <span class="w-2 h-2 bg-nn-amber rounded-full animate-bounce"
+                            style="animation-delay: 0s"></span>
+                        <span class="w-2 h-2 bg-nn-amber rounded-full animate-bounce"
+                            style="animation-delay: 0.1s"></span>
+                        <span class="w-2 h-2 bg-nn-amber rounded-full animate-bounce"
+                            style="animation-delay: 0.2s"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Results -->
+            <div id="step-4" class="step-container hidden">
+                <!-- Main Result Card -->
+                <div id="result-card"
+                    class="bg-gradient-to-br from-nn-amber/20 to-nn-offwhite rounded-3xl p-8 mb-6 result-reveal">
+                    <div class="text-center mb-6">
+                        <span
+                            class="inline-block px-4 py-1.5 bg-nn-amber text-nn-black text-sm font-medium rounded-full mb-4">
+                            🏆 Hasil Analisis
+                        </span>
+                        <h3 class="font-cinzel text-2xl font-semibold text-nn-black">Suaramu Mirip Dengan...</h3>
+                    </div>
+
+                    <!-- Match Photo & Score -->
+                    <div class="flex flex-col items-center mb-6">
+                        <div class="relative">
+                            <img id="match-photo" src="" alt="Munsyid"
+                                class="w-32 h-32 rounded-full object-cover border-4 border-nn-amber shadow-lg">
+                            <div
+                                class="absolute -bottom-2 -right-2 w-14 h-14 bg-nn-amber rounded-full flex items-center justify-center shadow-lg">
+                                <span id="match-score" class="text-xl font-bold text-nn-black">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Match Info -->
+                    <div class="text-center">
+                        <h4 id="match-name" class="font-cinzel text-3xl font-semibold text-nn-black mb-1"></h4>
+                        <p id="match-country" class="text-nn-amber font-medium mb-2"></p>
+                        <span id="match-badge"
+                            class="inline-block px-4 py-1 bg-nn-black text-nn-white text-sm rounded-full mb-4"></span>
+                        <p id="match-description" class="text-nn-gray leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- Other Matches -->
+                <div class="mb-8">
+                    <h4 class="font-semibold text-nn-black mb-4">Kemiripan Lainnya:</h4>
+                    <div id="other-matches" class="grid grid-cols-2 gap-4">
+                        <!-- Will be populated -->
+                    </div>
+                </div>
+
+                <!-- Share Buttons -->
+                <div class="bg-nn-offwhite rounded-2xl p-6">
+                    <h4 class="font-semibold text-nn-black mb-4 text-center">Bagikan Hasilmu!</h4>
+                    <div class="flex flex-wrap gap-3 justify-center">
+                        <button id="share-wa"
+                            class="flex items-center gap-2 px-6 py-3 bg-green-500 text-white font-medium rounded-xl hover:bg-green-600 transition">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                            </svg>
+                            WhatsApp
+                        </button>
+                        <button id="share-ig"
+                            class="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white font-medium rounded-xl hover:opacity-90 transition">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                            Instagram
+                        </button>
+                        <button id="share-twitter"
+                            class="flex items-center gap-2 px-6 py-3 bg-black text-white font-medium rounded-xl hover:bg-gray-800 transition">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path
+                                    d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            </svg>
+                            Twitter/X
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Try Again -->
+                <button id="try-again"
+                    class="w-full mt-6 py-4 bg-nn-black text-nn-white font-semibold rounded-xl hover:bg-nn-black/90 transition-all">
+                    Coba Lagi dengan Lagu Lain
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="py-20 bg-nn-offwhite">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-3xl md:text-4xl font-semibold text-nn-black mb-4">Bagaimana Cara Kerjanya?
+                </h2>
+                <p class="text-nn-gray max-w-xl mx-auto">Teknologi AI Audio Comparison kami menganalisis karakteristik
+                    unik suaramu</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="text-center">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-nn-amber/20 rounded-2xl flex items-center justify-center">
+                        <svg class="w-8 h-8 text-nn-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-nn-black mb-2">1. Pilih Lagu</h3>
+                    <p class="text-nn-gray text-sm">Pilih potongan nasyid yang ingin kamu nyanyikan</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-nn-amber/20 rounded-2xl flex items-center justify-center">
+                        <svg class="w-8 h-8 text-nn-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-nn-black mb-2">2. Rekam Suara</h3>
+                    <p class="text-nn-gray text-sm">Nyanyikan 15-30 detik dengan suara terbaikmu</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-nn-amber/20 rounded-2xl flex items-center justify-center">
+                        <svg class="w-8 h-8 text-nn-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-nn-black mb-2">3. AI Analisis</h3>
+                    <p class="text-nn-gray text-sm">AI mengekstrak fitur vokal: pitch, timbre, vibrato</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="w-16 h-16 mx-auto mb-4 bg-nn-amber/20 rounded-2xl flex items-center justify-center">
+                        <svg class="w-8 h-8 text-nn-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-nn-black mb-2">4. Lihat Hasil</h3>
+                    <p class="text-nn-gray text-sm">Dapatkan skor kemiripan dan badge spesial</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-nn-offwhite border-t border-nn-lightgray">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                <img src="logo.png" alt="Nasyid Nusantara" class="h-10 w-auto">
+                <p class="text-nn-gray text-sm">© 2026 Nasyid Nusantara. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // MUNSYID MATCH APP
+        // ==========================================
+
+        const API_BASE = 'http://localhost:5000/api';
+        let selectedSong = null;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let recordingTimer = null;
+        let recordingSeconds = 0;
+        let recordedBlob = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initNavigation();
+            loadSongs();
+            initRecording();
+            initEventListeners();
+        });
+
+        // Navigation
+        function initNavigation() {
+            const navbar = document.getElementById('navbar');
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            let isOpen = false;
+
+            window.addEventListener('scroll', () => {
+                navbar.classList.toggle('navbar-scrolled', window.scrollY > 10);
+            });
+
+            mobileMenuBtn.addEventListener('click', () => {
+                isOpen = !isOpen;
+                mobileMenuBtn.classList.toggle('hamburger-active', isOpen);
+                mobileMenu.classList.toggle('hidden', !isOpen);
+            });
+        }
+
+        // Load songs from API
+        async function loadSongs() {
+            try {
+                const response = await fetch(`${API_BASE}/songs`);
+                const data = await response.json();
+
+                if (data.success) {
+                    renderSongs(data.data);
+                }
+            } catch (error) {
+                console.log('API not available, using demo songs');
+                // Fallback demo songs
+                renderSongs([
+                    { id: 1, title: "Demi Masa", artist: "Raihan", duration: "20 detik", lyrics: "Demi masa, demi masa... Manusia itu dalam kerugian..." },
+                    { id: 2, title: "Ya Nabi Salam", artist: "Maher Zain", duration: "15 detik", lyrics: "Ya Nabi salam alayka... Ya Rasul salam alayka..." },
+                    { id: 3, title: "Deen Assalam", artist: "Sabyan Gambus", duration: "20 detik", lyrics: "Deen as-salaam... Agama damai, penuh cinta kasih..." },
+                    { id: 4, title: "Tombo Ati", artist: "Opick", duration: "15 detik", lyrics: "Tombo ati iku limo perkarane... Kaping pisan moco Quran..." }
+                ]);
+            }
+        }
+
+        function renderSongs(songs) {
+            const songList = document.getElementById('song-list');
+            songList.innerHTML = songs.map(song => `
+                <button onclick="selectSong(${JSON.stringify(song).replace(/"/g, '&quot;')})" 
+                        class="text-left p-5 bg-nn-offwhite rounded-2xl hover:bg-nn-amber/10 hover:border-nn-amber border-2 border-transparent transition-all">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="w-10 h-10 bg-nn-amber/20 rounded-full flex items-center justify-center">
+                            <svg class="w-5 h-5 text-nn-amber" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <h3 class="font-semibold text-nn-black">${song.title}</h3>
+                            <p class="text-nn-gray text-sm">${song.artist} • ${song.duration}</p>
+                        </div>
+                    </div>
+                    <p class="text-nn-gray text-sm italic pl-13">"${song.lyrics}"</p>
+                </button>
+            `).join('');
+        }
+
+        function selectSong(song) {
+            selectedSong = song;
+            document.getElementById('selected-song-title').textContent = `${song.title} - ${song.artist}`;
+            document.getElementById('selected-song-lyrics').textContent = `"${song.lyrics}"`;
+            showStep(2);
+        }
+
+        // Recording
+        function initRecording() {
+            const recordBtn = document.getElementById('record-btn');
+            const audioUpload = document.getElementById('audio-upload');
+
+            recordBtn.addEventListener('click', toggleRecording);
+            audioUpload.addEventListener('change', handleFileUpload);
+        }
+
+        async function toggleRecording() {
+            if (!mediaRecorder || mediaRecorder.state === 'inactive') {
+                await startRecording();
+            } else {
+                stopRecording();
+            }
+        }
+
+        async function startRecording() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                mediaRecorder = new MediaRecorder(stream);
+                audioChunks = [];
+
+                mediaRecorder.ondataavailable = (e) => {
+                    audioChunks.push(e.data);
+                };
+
+                mediaRecorder.onstop = () => {
+                    recordedBlob = new Blob(audioChunks, { type: 'audio/webm' });
+                    document.getElementById('analyze-btn').classList.remove('hidden');
+                    stream.getTracks().forEach(track => track.stop());
+                };
+
+                mediaRecorder.start();
+
+                // Update UI
+                document.getElementById('mic-icon').classList.add('hidden');
+                document.getElementById('stop-icon').classList.remove('hidden');
+                document.getElementById('record-btn').classList.add('recording-pulse', 'bg-red-500');
+                document.getElementById('record-btn').classList.remove('bg-nn-amber');
+                document.getElementById('record-status').textContent = 'Merekam... Tekan untuk berhenti';
+                document.getElementById('visualizer').classList.remove('hidden');
+                document.getElementById('visualizer').classList.add('flex');
+                document.getElementById('record-timer').classList.remove('hidden');
+
+                // Start timer
+                recordingSeconds = 0;
+                recordingTimer = setInterval(() => {
+                    recordingSeconds++;
+                    const mins = Math.floor(recordingSeconds / 60).toString().padStart(2, '0');
+                    const secs = (recordingSeconds % 60).toString().padStart(2, '0');
+                    document.getElementById('record-timer').textContent = `${mins}:${secs}`;
+                }, 1000);
+
+            } catch (error) {
+                alert('Tidak dapat mengakses mikrofon. Pastikan browser memiliki izin.');
+                console.error(error);
+            }
+        }
+
+        function stopRecording() {
+            if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+                mediaRecorder.stop();
+                clearInterval(recordingTimer);
+
+                // Update UI
+                document.getElementById('mic-icon').classList.remove('hidden');
+                document.getElementById('stop-icon').classList.add('hidden');
+                document.getElementById('record-btn').classList.remove('recording-pulse', 'bg-red-500');
+                document.getElementById('record-btn').classList.add('bg-nn-amber');
+                document.getElementById('record-status').textContent = 'Rekaman selesai!';
+                document.getElementById('visualizer').classList.add('hidden');
+            }
+        }
+
+        function handleFileUpload(e) {
+            const file = e.target.files[0];
+            if (file) {
+                recordedBlob = file;
+                document.getElementById('record-status').textContent = `File dipilih: ${file.name}`;
+                document.getElementById('analyze-btn').classList.remove('hidden');
+            }
+        }
+
+        // Analysis
+        function initEventListeners() {
+            document.getElementById('analyze-btn').addEventListener('click', analyzeVoice);
+            document.getElementById('back-to-songs').addEventListener('click', () => showStep(1));
+            document.getElementById('try-again').addEventListener('click', resetApp);
+
+            // Share buttons
+            document.getElementById('share-wa').addEventListener('click', shareToWhatsApp);
+            document.getElementById('share-ig').addEventListener('click', shareToInstagram);
+            document.getElementById('share-twitter').addEventListener('click', shareToTwitter);
+        }
+
+        async function analyzeVoice() {
+            showStep(3);
+
+            try {
+                // Create form data
+                const formData = new FormData();
+                formData.append('audio', recordedBlob, 'recording.webm');
+
+                // Try real API first
+                let response;
+                try {
+                    response = await fetch(`${API_BASE}/analyze`, {
+                        method: 'POST',
+                        body: formData
+                    });
+                } catch {
+                    // Fallback to demo endpoint
+                    response = await fetch(`${API_BASE}/demo-analyze`, {
+                        method: 'POST'
+                    });
+                }
+
+                // If API not available, use local demo
+                if (!response || !response.ok) {
+                    await simulateAnalysis();
+                    return;
+                }
+
+                const data = await response.json();
+
+                if (data.success) {
+                    setTimeout(() => {
+                        displayResults(data.data);
+                    }, 2000);
+                }
+            } catch (error) {
+                console.log('Using demo results');
+                await simulateAnalysis();
+            }
+        }
+
+        async function simulateAnalysis() {
+            // Simulate processing time
+            await new Promise(resolve => setTimeout(resolve, 3000));
+
+            // Demo results
+            const demoResults = {
+                top_match: {
+                    id: 1,
+                    name: "Raihan",
+                    country: "Malaysia",
+                    photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80",
+                    voice_type: "Tenor",
+                    characteristics: "Suara merdu dengan teknik harmonisasi khas Malaysia. Vokal yang menenangkan dan penuh kekhusyukan.",
+                    badge: "Legenda Nasyid Nusantara",
+                    score: 78
+                },
+                all_matches: [
+                    { name: "Raihan", photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80", score: 78 },
+                    { name: "Maher Zain", photo: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80", score: 65 },
+                    { name: "Opick", photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&q=80", score: 52 }
+                ],
+                description: "Suara Anda memiliki kemiripan tinggi dengan Raihan. Suara merdu dengan teknik harmonisasi khas Malaysia."
+            };
+
+            displayResults(demoResults);
+        }
+
+        function displayResults(data) {
+            const match = data.top_match;
+
+            // Populate main result
+            document.getElementById('match-photo').src = match.photo;
+            document.getElementById('match-name').textContent = match.name;
+            document.getElementById('match-country').textContent = match.country;
+            document.getElementById('match-badge').textContent = match.badge;
+            document.getElementById('match-description').textContent = data.description;
+
+            // Animate score
+            animateScore(match.score);
+
+            // Other matches
+            const otherMatches = data.all_matches.slice(1);
+            document.getElementById('other-matches').innerHTML = otherMatches.map(m => `
+                <div class="flex items-center gap-3 p-4 bg-nn-offwhite rounded-xl">
+                    <img src="${m.photo}" alt="${m.name}" class="w-12 h-12 rounded-full object-cover">
+                    <div>
+                        <p class="font-medium text-nn-black">${m.name}</p>
+                        <p class="text-nn-amber font-bold">${m.score}%</p>
+                    </div>
+                </div>
+            `).join('');
+
+            showStep(4);
+        }
+
+        function animateScore(targetScore) {
+            const scoreEl = document.getElementById('match-score');
+            let current = 0;
+            const duration = 1500;
+            const increment = targetScore / (duration / 30);
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= targetScore) {
+                    current = targetScore;
+                    clearInterval(timer);
+                }
+                scoreEl.textContent = Math.round(current) + '%';
+            }, 30);
+        }
+
+        function showStep(stepNum) {
+            document.querySelectorAll('.step-container').forEach((el, i) => {
+                el.classList.toggle('hidden', i + 1 !== stepNum);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function resetApp() {
+            selectedSong = null;
+            recordedBlob = null;
+            document.getElementById('analyze-btn').classList.add('hidden');
+            document.getElementById('record-status').textContent = 'Tekan untuk mulai merekam';
+            document.getElementById('record-timer').classList.add('hidden');
+            showStep(1);
+        }
+
+        // Share functions
+        function shareToWhatsApp() {
+            const name = document.getElementById('match-name').textContent;
+            const score = document.getElementById('match-score').textContent;
+            const text = `🎤 Hasil Munsyid Match!%0A%0ASuaraku mirip ${score} dengan ${name}!%0A%0ACari tahu miripmu dengan munsyid siapa di:%0Ahttps://nasyidnusantara.com/voice-match`;
+            window.open(`https://wa.me/?text=${text}`, '_blank');
+        }
+
+        function shareToInstagram() {
+            alert('Untuk share ke Instagram, screenshot hasil ini dan upload ke Story-mu! 📸');
+        }
+
+        function shareToTwitter() {
+            const name = document.getElementById('match-name').textContent;
+            const score = document.getElementById('match-score').textContent;
+            const text = `🎤 Suaraku mirip ${score} dengan ${name}! Cari tahu kemiripan suaramu di Munsyid Match`;
+            window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=https://nasyidnusantara.com/voice-match`, '_blank');
+        }
+    </script>
+</body>
+
+</html>

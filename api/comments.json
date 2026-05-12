@@ -1,0 +1,27 @@
+[
+    {
+        "id": "cmt_69d79126c6df4",
+        "articleId": 10,
+        "author": "Uzumaki Bayu",
+        "content": "Sukses acaranya",
+        "timestamp": 1775735078815,
+        "approved": true
+    },
+    {
+        "id": "cmt_69d79bbbbe36d",
+        "articleId": 10,
+        "author": "Ardiansyah",
+        "content": "Bang, Saya Ada Grup Nasyid Dari Kota Medan. apakah bisa bergabung di Nasyid Nusantara?",
+        "timestamp": 1775737787779,
+        "approved": true
+    },
+    {
+        "id": "cmt_69d7b246c349c",
+        "parentId": "cmt_69d79bbbbe36d",
+        "articleId": 10,
+        "author": "admin",
+        "content": "Bisa, Bang. Boleh hubungi ketua NN setempat jika ada kontaknya. Ada, Bang?",
+        "timestamp": 1775743558800,
+        "approved": true
+    }
+]

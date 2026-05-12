@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mars Nasyid Indonesia | Nasyid Nusantara</title>
+    <meta name="description"
+        content="Mars Nasyid Indonesia - Lagu kebanggaan nasyid se-Nusantara. Lirik, sejarah, dan makna Mars Nasyid Indonesia.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'nn-white': '#FFFFFF',
+                        'nn-offwhite': '#F5F5F7',
+                        'nn-black': '#1D1D1F',
+                        'nn-gray': '#86868B',
+                        'nn-lightgray': '#D2D2D7',
+                        'nn-amber': '#FBB13C',
+                        'nn-amber-dark': '#E5A235',
+                        gold: '#FBB13C',
+                    },
+                    fontFamily: {
+                        sf: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Segoe UI', 'sans-serif'],
+                        cinzel: ['Cinzel', 'serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .hamburger-line {
+            transition: all 0.3s ease;
+        }
+
+        .hamburger-active .hamburger-line:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        .hamburger-active .hamburger-line:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+
+        .hamburger-active .hamburger-line:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        .navbar-scrolled {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body class="bg-nn-white text-nn-black font-sf antialiased">
+    <!-- Navigation -->
+    <nav id="navbar"
+        class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-nn-white/80 backdrop-blur-xl">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center justify-between h-16">
+                <a href="index.html" class="flex items-center gap-3">
+                    <img src="logo.png" alt="Nasyid Nusantara" class="h-10 w-auto">
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="index.html"
+                        class="text-sm text-nn-black/80 hover:text-nn-black transition-colors">Beranda</a>
+                    <a href="profile.html"
+                        class="text-sm text-nn-black/80 hover:text-nn-black transition-colors">Profil</a>
+                    <a href="index.html#news"
+                        class="text-sm text-nn-black/80 hover:text-nn-black transition-colors">Berita</a>
+                    <a href="index.html#events"
+                        class="text-sm text-nn-black/80 hover:text-nn-black transition-colors">Acara</a>
+                    <a href="march.html" class="text-sm text-nn-amber font-medium">Mars Nasyid</a>
+                    <a href="index.html#artists"
+                        class="text-sm text-nn-black/80 hover:text-nn-black transition-colors">Artis</a>
+                    <a href="index.html#contact"
+                        class="text-sm px-5 py-2 bg-nn-amber text-nn-black font-medium rounded-full hover:bg-nn-amber-dark transition-all">Hubungi
+                        Kami</a>
+                </div>
+                <button id="mobile-menu-btn"
+                    class="md:hidden p-2 flex flex-col items-center justify-center gap-1.5 w-10 h-10">
+                    <span class="hamburger-line block w-5 h-0.5 bg-nn-black rounded-full"></span>
+                    <span class="hamburger-line block w-5 h-0.5 bg-nn-black rounded-full"></span>
+                    <span class="hamburger-line block w-5 h-0.5 bg-nn-black rounded-full"></span>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-nn-white border-t border-nn-lightgray">
+            <div class="px-6 py-4 space-y-1">
+                <a href="index.html" class="block py-3 text-nn-black/80 hover:text-nn-amber transition">Beranda</a>
+                <a href="profile.html" class="block py-3 text-nn-black/80 hover:text-nn-amber transition">Profil</a>
+                <a href="index.html#news" class="block py-3 text-nn-black/80 hover:text-nn-amber transition">Berita</a>
+                <a href="index.html#events" class="block py-3 text-nn-black/80 hover:text-nn-amber transition">Acara</a>
+                <a href="march.html" class="block py-3 text-nn-amber font-medium">Mars Nasyid</a>
+                <a href="index.html#artists"
+                    class="block py-3 text-nn-black/80 hover:text-nn-amber transition">Artis</a>
+                <a href="index.html#contact"
+                    class="inline-block mt-2 px-6 py-3 bg-nn-amber text-nn-black font-medium rounded-full">Hubungi
+                    Kami</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-16 md:pt-40 md:pb-24 bg-gradient-to-b from-nn-amber/10 to-nn-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <span class="inline-block px-4 py-1.5 bg-nn-amber/20 text-nn-amber text-sm font-medium rounded-full mb-6">
+                🎵 Lagu Kebanggaan
+            </span>
+            <h1 class="font-cinzel text-4xl sm:text-5xl md:text-6xl font-semibold text-nn-black mb-6 leading-tight">
+                Mars Nasyid Indonesia
+            </h1>
+            <p class="text-nn-gray text-lg md:text-xl max-w-2xl mx-auto mb-10">
+                Lagu mars yang mempersatukan seluruh pecinta nasyid di Indonesia, mencerminkan semangat dakwah dan
+                kebersamaan.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#lyrics"
+                    class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-nn-amber text-nn-black font-medium rounded-full hover:bg-nn-amber-dark transition-all">
+                    Lihat Lirik
+                </a>
+                <a href="#history"
+                    class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-nn-offwhite text-nn-black font-medium rounded-full hover:bg-nn-lightgray transition-all">
+                    Sejarah Mars
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Mars Section -->
+    <section id="about" class="py-20 bg-nn-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="text-nn-amber text-sm font-medium uppercase tracking-wider">Tentang Mars</span>
+                    <h2 class="font-cinzel text-3xl md:text-4xl font-semibold text-nn-black mt-3 mb-6">
+                        Simbol Persatuan Nasyid Nusantara
+                    </h2>
+                    <p class="text-nn-gray text-lg leading-relaxed mb-6">
+                        Mars Nasyid Indonesia adalah lagu kebanggaan yang menjadi simbol persatuan seluruh pecinta
+                        nasyid di Indonesia. Lagu ini diciptakan untuk menginspirasi dan menyatukan gerakan dakwah
+                        melalui seni suara.
+                    </p>
+                    <p class="text-nn-gray text-lg leading-relaxed mb-8">
+                        Dengan lirik yang penuh makna dan melodi yang menggetarkan jiwa, Mars Nasyid Indonesia telah
+                        menjadi bagian tak terpisahkan dari setiap event dan kegiatan nasyid di seluruh Indonesia.
+                    </p>
+                    <div class="flex gap-8">
+                        <div>
+                            <span class="block text-3xl font-bold text-nn-amber">500+</span>
+                            <span class="text-nn-gray text-sm">Grup Nasyid</span>
+                        </div>
+                        <div>
+                            <span class="block text-3xl font-bold text-nn-amber">34</span>
+                            <span class="text-nn-gray text-sm">Provinsi</span>
+                        </div>
+                        <div>
+                            <span class="block text-3xl font-bold text-nn-amber">1000+</span>
+                            <span class="text-nn-gray text-sm">Event</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-nn-offwhite rounded-3xl p-8 md:p-12">
+                    <!-- Spotify Embed Player -->
+                    <div class="mb-6">
+                        <iframe style="border-radius:12px"
+                            src="https://open.spotify.com/embed/track/1Auolw280OizO60ENj3Zlk?utm_source=generator"
+                            width="100%" height="352" frameBorder="0" allowfullscreen=""
+                            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                            loading="lazy"></iframe>
+                    </div>
+                    <p class="text-nn-gray text-sm text-center mb-6">
+                        Dengarkan Mars Nasyid Nusantara di Spotify atau unduh file MP3 di bawah.
+                    </p>
+                    <!-- Download Button -->
+                    <div class="text-center">
+                        <a href="asset/Mars NN New.mp3" download="Mars Nasyid Nusantara.mp3"
+                            class="inline-flex items-center gap-2 px-6 py-3 bg-nn-amber text-nn-black font-medium rounded-full hover:bg-nn-amber-dark transition-all">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                            </svg>
+                            Unduh MP3
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lyrics Section -->
+    <section id="lyrics" class="py-20 bg-nn-offwhite">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <span class="text-nn-amber text-sm font-medium uppercase tracking-wider">Lirik Lengkap</span>
+                <h2 class="font-cinzel text-3xl md:text-4xl font-semibold text-nn-black mt-3">
+                    Mars Nasyid Indonesia
+                </h2>
+            </div>
+
+            <div class="bg-nn-white rounded-3xl p-8 md:p-12 shadow-sm">
+                <div class="text-center space-y-8 text-lg leading-relaxed">
+                    <div>
+                        <p class="font-semibold text-nn-amber mb-3">Bait 1</p>
+                        <p class="text-nn-black">Maju Majulah Nasyid Nusantara</p>
+                        <p class="text-nn-black">Wadah Seni Islam di Indonesia</p>
+                        <p class="text-nn-black">Mari Mendukung dan Menjaga</p>
+                        <p class="text-nn-black">Bahu Membahu Bekerja Sama</p>
+                    </div>
+
+                    <div>
+                        <p class="font-semibold text-nn-amber mb-3">Bait 2</p>
+                        <p class="text-nn-black">Jaya Jayalah Nasyid Nusantara</p>
+                        <p class="text-nn-black">Wadah Seni Islam di Indonesia</p>
+                        <p class="text-nn-black">Mari Mendukung dan Menjaga</p>
+                        <p class="text-nn-black">Bahu Membahu Bekerja Sama</p>
+                    </div>
+
+                    <div>
+                        <p class="font-semibold text-nn-amber mb-3">Bridge</p>
+                        <p class="text-nn-black">Membangun Peradaban</p>
+                        <p class="text-nn-black">Ummat Melalui Seni Islam</p>
+                        <p class="text-nn-black">Berlandaskan Al-Qur'an</p>
+                        <p class="text-nn-black">Dan Sunnah Rosul Kita Yang Mulia</p>
+                    </div>
+
+                    <div>
+                        <p class="font-semibold text-nn-amber mb-3">Reff</p>
+                        <p class="text-nn-black font-medium">NN Adalah Rumah Kita</p>
+                        <p class="text-nn-black font-medium">Maju Majulah Nasyid Nusantara</p>
+                        <p class="text-nn-black font-medium">NN Adalah Rumah Kita</p>
+                        <p class="text-nn-black font-medium">Jaya Jayalah Nasyid Nusantara</p>
+                    </div>
+                </div>
+
+                <div class="mt-10 pt-8 border-t border-nn-lightgray text-center">
+                    <p class="text-nn-gray text-sm italic">
+                        Mars Nasyid Nusantara - Lagu Resmi Komunitas Nasyid Indonesia
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Section -->
+    <section id="history" class="py-20 bg-nn-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-nn-amber text-sm font-medium uppercase tracking-wider">Perjalanan</span>
+                <h2 class="font-cinzel text-3xl md:text-4xl font-semibold text-nn-black mt-3 mb-4">
+                    Sejarah Mars Nasyid Indonesia
+                </h2>
+                <p class="text-nn-gray max-w-xl mx-auto">Perjalanan panjang lahirnya lagu kebanggaan nasyid Nusantara
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-nn-offwhite rounded-2xl p-8 text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 bg-nn-amber/20 rounded-2xl flex items-center justify-center">
+                        <span class="text-2xl font-bold text-nn-amber">1</span>
+                    </div>
+                    <h3 class="font-semibold text-nn-black text-xl mb-3">Penciptaan</h3>
+                    <p class="text-nn-gray">
+                        Mars Nasyid Indonesia diciptakan sebagai wujud persatuan komunitas nasyid di seluruh Indonesia,
+                        menggabungkan nilai-nilai Islam dengan semangat kebangsaan.
+                    </p>
+                </div>
+
+                <div class="bg-nn-offwhite rounded-2xl p-8 text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 bg-nn-amber/20 rounded-2xl flex items-center justify-center">
+                        <span class="text-2xl font-bold text-nn-amber">2</span>
+                    </div>
+                    <h3 class="font-semibold text-nn-black text-xl mb-3">Penyebaran</h3>
+                    <p class="text-nn-gray">
+                        Lagu ini mulai dinyanyikan di berbagai event nasyid nasional, festival, dan kompetisi, menyebar
+                        ke seluruh penjuru Nusantara.
+                    </p>
+                </div>
+
+                <div class="bg-nn-offwhite rounded-2xl p-8 text-center">
+                    <div class="w-16 h-16 mx-auto mb-6 bg-nn-amber/20 rounded-2xl flex items-center justify-center">
+                        <span class="text-2xl font-bold text-nn-amber">3</span>
+                    </div>
+                    <h3 class="font-semibold text-nn-black text-xl mb-3">Pengakuan</h3>
+                    <p class="text-nn-gray">
+                        Kini Mars Nasyid Indonesia diakui sebagai lagu resmi pemersatu komunitas nasyid Indonesia,
+                        dinyanyikan di setiap pembukaan acara.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-nn-amber">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="font-cinzel text-2xl md:text-3xl font-semibold text-nn-black mb-4">
+                Bergabunglah dengan Gerakan Nasyid Indonesia
+            </h2>
+            <p class="text-nn-black/70 mb-8 max-w-xl mx-auto">
+                Jadilah bagian dari komunitas nasyid terbesar di Indonesia. Bersama kita menyanyikan Mars Nasyid
+                Indonesia!
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="index.html#contact"
+                    class="inline-flex items-center gap-2 px-8 py-4 bg-nn-black text-nn-white font-medium rounded-full hover:bg-nn-black/90 transition-all">
+                    Hubungi Kami
+                </a>
+                <a href="https://wa.me/628112527222" target="_blank"
+                    class="inline-flex items-center gap-2 px-8 py-4 bg-nn-white text-nn-black font-medium rounded-full hover:bg-nn-offwhite transition-all">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path
+                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                    </svg>
+                    WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-nn-offwhite border-t border-nn-lightgray">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+                <div class="md:col-span-2">
+                    <img src="logo.png" alt="Nasyid Nusantara" class="h-12 w-auto mb-4">
+                    <p class="text-nn-gray text-sm max-w-sm">
+                        Pusat informasi dan komunitas nasyid Indonesia. Menghubungkan pecinta nasyid di seluruh
+                        Nusantara.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-nn-black mb-4">Quick Menu</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="index.html" class="text-nn-gray hover:text-nn-amber transition">Beranda</a></li>
+                        <li><a href="index.html#news" class="text-nn-gray hover:text-nn-amber transition">Berita</a>
+                        </li>
+                        <li><a href="index.html#events" class="text-nn-gray hover:text-nn-amber transition">Acara</a>
+                        </li>
+                        <li><a href="march.html" class="text-nn-gray hover:text-nn-amber transition">Mars Nasyid</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-nn-black mb-4">Kontak</h4>
+                    <ul class="space-y-2 text-sm text-nn-gray">
+                        <li>nasyidnusantara@gmail.com</li>
+                        <li>+62 811 252 7222</li>
+                        <li>Semarang, Jawa Tengah</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-nn-lightgray flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-nn-gray text-sm">© 2026 Nasyid Nusantara. All rights reserved.</p>
+                <div class="flex gap-4 text-sm text-nn-gray">
+                    <a href="#" class="hover:text-nn-amber transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-nn-amber transition">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navbar = document.getElementById('navbar');
+        let isOpen = false;
+
+        mobileMenuBtn.addEventListener('click', () => {
+            isOpen = !isOpen;
+            if (isOpen) {
+                mobileMenuBtn.classList.add('hamburger-active');
+                mobileMenu.classList.remove('hidden');
+            } else {
+                mobileMenuBtn.classList.remove('hamburger-active');
+                mobileMenu.classList.add('hidden');
+            }
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Nasyid Nusantara | The Official Website</title>
+    <meta name="description" content="Profil Nasyid Nusantara - Visi, Misi, dan Struktur Organisasi.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'nn-white': '#FFFFFF',
+                        'nn-offwhite': '#F5F5F7',
+                        'nn-black': '#1D1D1F',
+                        'nn-gray': '#86868B',
+                        'nn-lightgray': '#D2D2D7',
+                        'nn-amber': '#FBB13C',
+                        'nn-amber-dark': '#E5A235',
+                        gold: '#FBB13C',
+                    },
+                    fontFamily: {
+                        sf: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Segoe UI', 'sans-serif'],
+                        cinzel: ['Cinzel', 'serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .hamburger-line {
+            transition: all 0.3s ease;
+        }
+
+        .hamburger-active .hamburger-line:nth-child(1) {
+            transform: translateY(8px) rotate(45deg);
+        }
+
+        .hamburger-active .hamburger-line:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+
+        .hamburger-active .hamburger-line:nth-child(3) {
+            transform: translateY(-8px) rotate(-45deg);
+        }
+
+        .navbar-scrolled {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+    </style>
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+</head>
+
+<body class="bg-nn-white text-nn-black font-sf antialiased">
+    <!-- Navigation -->
+    <nav id="navbar"
+        class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-nn-white/80 backdrop-blur-xl">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center justify-between h-16">
+                <a href="index.html" class="flex items-center gap-3">
+                    <img src="logo.png" alt="Nasyid Nusantara" class="h-10 w-auto">
+                </a>
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="index.html"
+                        class="text-sm text-nn-black/80 hover:text-nn-black transition-colors">Beranda</a>
+                    <a href="profile.html" class="text-sm text-nn-amber font-medium">Profil</a>
+                    <a href="index.html#news"
+                        class="text-sm text-nn-black/80 hover:text-nn-black transition-colors">Berita</a>
+                    <a href="index.html#events"
+                        class="text-sm text-nn-black/80 hover:text-nn-black transition-colors">Acara</a>
+                    <a href="march.html" class="text-sm text-nn-black/80 hover:text-nn-black transition-colors">Mars
+                        Nasyid</a>
+                    <a href="index.html#artists"
+                        class="text-sm text-nn-black/80 hover:text-nn-black transition-colors">Artis</a>
+                    <a href="index.html#contact"
+                        class="text-sm px-5 py-2 bg-nn-amber text-nn-black font-medium rounded-full hover:bg-nn-amber-dark transition-all">Hubungi
+                        Kami</a>
+                </div>
+                <button id="mobile-menu-btn"
+                    class="md:hidden p-2 flex flex-col items-center justify-center gap-1.5 w-10 h-10">
+                    <span class="hamburger-line block w-5 h-0.5 bg-nn-black rounded-full"></span>
+                    <span class="hamburger-line block w-5 h-0.5 bg-nn-black rounded-full"></span>
+                    <span class="hamburger-line block w-5 h-0.5 bg-nn-black rounded-full"></span>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-nn-white border-t border-nn-lightgray">
+            <div class="px-6 py-4 space-y-1">
+                <a href="index.html" class="block py-3 text-nn-black/80 hover:text-nn-amber transition">Beranda</a>
+                <a href="profile.html" class="block py-3 text-nn-amber font-medium">Profil</a>
+                <a href="index.html#news" class="block py-3 text-nn-black/80 hover:text-nn-amber transition">Berita</a>
+                <a href="index.html#events" class="block py-3 text-nn-black/80 hover:text-nn-amber transition">Acara</a>
+                <a href="march.html" class="block py-3 text-nn-black/80 hover:text-nn-amber transition">Mars Nasyid</a>
+                <a href="index.html#artists"
+                    class="block py-3 text-nn-black/80 hover:text-nn-amber transition">Artis</a>
+                <a href="index.html#contact"
+                    class="inline-block mt-2 px-6 py-3 bg-nn-amber text-nn-black font-medium rounded-full">Hubungi
+                    Kami</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section
+        class="relative pt-32 pb-20 md:pt-40 md:pb-32 bg-nn-black flex items-center justify-center overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="images/profile/PROFILE/BACKGROUND PROFILE.png" alt="Background Profile"
+                class="w-full h-full object-cover opacity-30">
+            <div class="absolute inset-0 bg-gradient-to-b from-nn-black/50 to-nn-black"></div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="text-center md:text-left order-2 md:order-1">
+                <span
+                    class="inline-block px-4 py-1.5 bg-nn-amber/20 text-nn-amber text-sm font-medium rounded-full mb-6">
+                    Tentang Kami
+                </span>
+                <h1 class="font-cinzel text-4xl sm:text-5xl md:text-6xl font-semibold text-nn-white mb-6 leading-tight">
+                    Profil Nasyid Nusantara
+                </h1>
+                <p class="text-nn-lightgray text-lg md:text-xl mb-8 leading-relaxed">
+                    Wadah pemersatu para pelaku, pendukung, dan penikmat seni nasyid di Indonesia. Bersama membangun
+                    peradaban melalui seni yang islami.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#vision"
+                        class="px-8 py-3 bg-nn-amber text-nn-black font-semibold rounded-full hover:bg-nn-amber-dark transition-all">
+                        Visi & Misi
+                    </a>
+                    <a href="#structure"
+                        class="px-8 py-3 bg-nn-white/10 text-nn-white font-semibold rounded-full hover:bg-nn-white/20 transition-all backdrop-blur-sm">
+                        Struktur Organisasi
+                    </a>
+                </div>
+            </div>
+
+            <!-- Foto Ketua Bidang in Hero -->
+            <div class="order-1 md:order-2 flex justify-center md:justify-end">
+                <div class="relative w-full max-w-md">
+                    <div class="absolute inset-0 bg-nn-amber/20 rounded-3xl transform rotate-6"></div>
+                    <img src="images/profile/PROFILE/FOTOKABID.png" alt="Ketua Bidang Nasyid Nusantara"
+                        class="relative z-10 w-full h-auto rounded-3xl shadow-2xl border-4 border-nn-black/20">
+                    <div
+                        class="absolute bottom-6 left-6 right-6 z-20 bg-nn-black/80 backdrop-blur-md p-4 rounded-xl border border-nn-white/10">
+                        <p class="text-nn-amber font-cinzel font-bold text-lg">Ketua Bidang</p>
+                        <p class="text-nn-white text-sm">Nasyid Nusantara</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-20 bg-nn-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                <div>
+                    <span class="text-nn-amber text-sm font-medium uppercase tracking-wider">Definisi</span>
+                    <h2 class="font-cinzel text-3xl md:text-4xl font-semibold text-nn-black mt-3 mb-6">
+                        Apa itu Nasyid Nusantara?
+                    </h2>
+                    <div class="space-y-6 text-nn-gray leading-relaxed text-lg">
+                        <p>
+                            <strong>(1) Nasyid</strong> adalah salah satu seni musik Islam yang memiliki ciri antara
+                            lain; syair yang baik, dibawakan secara baik untuk tujuan yang baik dengan cara yang baik
+                            yang bermuara pada misi berdakwah.
+                        </p>
+                        <p>
+                            <strong>(2) Munsyid</strong> adalah seseorang atau kelompok orang yang melantunkan senandung
+                            nasyid.
+                        </p>
+                        <p>
+                            <strong>(3) Unsur Nasyid lainnya</strong> adalah pengelola munsyid atau grup nasyid, manager
+                            nasyid, produser nasyid, institusi, lembaga dan media massa maupun masyarakat umum yang
+                            ingin mendukung nasyid.
+                        </p>
+                        <p>
+                            <strong>(4) Nasyid Nusantara (NN)</strong> adalah sebuah perkumpulan bagi para pelaku,
+                            pendukung dan penggemar nasyid, dan penikmat nasyid.
+                        </p>
+                    </div>
+                </div>
+                <div class="bg-nn-offwhite rounded-3xl p-8 md:p-12 h-full flex items-center justify-center">
+                    <img src="logo.png" alt="Logo Nasyid Nusantara" class="w-2/3 h-auto drop-shadow-xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission Section -->
+    <section id="vision" class="py-20 bg-nn-offwhite">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-nn-amber text-sm font-medium uppercase tracking-wider">Arah Gerak</span>
+                <h2 class="font-cinzel text-3xl md:text-4xl font-semibold text-nn-black mt-3 mb-4">
+                    Visi & Misi
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Visi -->
+                <div class="bg-nn-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-nn-amber/20 rounded-xl flex items-center justify-center text-nn-amber">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                            </svg>
+                        </div>
+                        <h3 class="font-cinzel text-2xl font-semibold text-nn-black">Visi</h3>
+                    </div>
+                    <p class="text-nn-gray leading-relaxed text-lg">
+                        Nasyid Nusantara menjadi lembaga tempat berkumpul, berkomunikasi, bersosialisasi dan
+                        bertumbuhkembang bagi munsyid dan unsur pendukung nasyid lainnya.
+                    </p>
+                </div>
+
+                <!-- Misi -->
+                <div class="bg-nn-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-all">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-nn-amber/20 rounded-xl flex items-center justify-center text-nn-amber">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                            </svg>
+                        </div>
+                        <h3 class="font-cinzel text-2xl font-semibold text-nn-black">Misi</h3>
+                    </div>
+                    <ul class="space-y-4 text-nn-gray leading-relaxed">
+                        <li class="flex gap-3">
+                            <span class="text-nn-amber font-bold">•</span>
+                            <span>Mengajak sebanyak-banyaknya orang untuk mengenal nasyid.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-nn-amber font-bold">•</span>
+                            <span>Menjadikan nasyid sebagai alternatif seni yang digemari masyarakat.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-nn-amber font-bold">•</span>
+                            <span>Menjadikan nasyid sebagai salah satu industri kreatif yang terdepan.</span>
+                        </li>
+                        <li class="flex gap-3">
+                            <span class="text-nn-amber font-bold">•</span>
+                            <span>Menjadi lembaga yang mendukung dakwah Islam lewat seni nasyid.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organization Structure Section -->
+    <section id="structure" class="py-20 bg-nn-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-nn-amber text-sm font-medium uppercase tracking-wider">Organisasi</span>
+                <h2 class="font-cinzel text-3xl md:text-4xl font-semibold text-nn-black mt-3 mb-4">
+                    Struktur Organisasi
+                </h2>
+                <p class="text-nn-gray max-w-xl mx-auto">
+                    Susunan pengurus Nasyid Nusantara.
+                </p>
+            </div>
+
+            <!-- Image: Struktur OrganisasiOnly -->
+            <div class="mb-16">
+                <img src="images/profile/PROFILE/STRUKTURORGANISASI.png" alt="Struktur Organisasi Nasyid Nusantara"
+                    class="w-full h-auto rounded-2xl shadow-lg">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-nn-offwhite border-t border-nn-lightgray">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+                <div class="md:col-span-2">
+                    <img src="logo.png" alt="Nasyid Nusantara" class="h-12 w-auto mb-4">
+                    <p class="text-nn-gray text-sm max-w-sm">
+                        Pusat informasi dan komunitas nasyid Indonesia. Menghubungkan pecinta nasyid di seluruh
+                        Nusantara.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-nn-black mb-4">Quick Menu</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="index.html" class="text-nn-gray hover:text-nn-amber transition">Beranda</a></li>
+                        <li><a href="profile.html" class="text-nn-amber transition">Profil</a></li>
+                        <li><a href="index.html#news" class="text-nn-gray hover:text-nn-amber transition">Berita</a>
+                        </li>
+                        <li><a href="index.html#events" class="text-nn-gray hover:text-nn-amber transition">Acara</a>
+                        </li>
+                        <li><a href="march.html" class="text-nn-gray hover:text-nn-amber transition">Mars Nasyid</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-nn-black mb-4">Kontak</h4>
+                    <ul class="space-y-2 text-sm text-nn-gray">
+                        <li>nasyidnusantara@gmail.com</li>
+                        <li>+62 811 252 7222</li>
+                        <li>Semarang, Jawa Tengah</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-nn-lightgray flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-nn-gray text-sm">© 2026 Nasyid Nusantara. All rights reserved.</p>
+                <div class="flex gap-4 text-sm text-nn-gray">
+                    <a href="#" class="hover:text-nn-amber transition">Privacy Policy</a>
+                    <a href="#" class="hover:text-nn-amber transition">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navbar = document.getElementById('navbar');
+        let isOpen = false;
+
+        mobileMenuBtn.addEventListener('click', () => {
+            isOpen = !isOpen;
+            if (isOpen) {
+                mobileMenuBtn.classList.add('hamburger-active');
+                mobileMenu.classList.remove('hidden');
+            } else {
+                mobileMenuBtn.classList.remove('hamburger-active');
+                mobileMenu.classList.add('hidden');
+            }
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+    </script>
+</body>
+
+</html>

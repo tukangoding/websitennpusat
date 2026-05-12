@@ -1,0 +1,46 @@
+{
+  "name": "Nasyid Nusantara",
+  "short_name": "Nasyid NN",
+  "description": "Website resmi Nasyid Nusantara — Pusat informasi dan komunitas nasyid Indonesia",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FBB13C",
+  "orientation": "portrait-primary",
+  "lang": "id",
+  "categories": ["music", "entertainment", "lifestyle"],
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "maskable any"
+    },
+    {
+      "src": "/images/favicon.ico",
+      "sizes": "16x16",
+      "type": "image/x-icon"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/images/rakernas/rakernas001.webp",
+      "sizes": "1280x720",
+      "type": "image/webp",
+      "form_factor": "wide",
+      "label": "Rakernas Nasyid Nusantara 2026 Pekanbaru"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Berita Terbaru",
+      "url": "/#news",
+      "description": "Lihat berita nasyid terkini"
+    },
+    {
+      "name": "Acara",
+      "url": "/#events",
+      "description": "Event dan kegiatan nasyid"
+    }
+  ]
+}

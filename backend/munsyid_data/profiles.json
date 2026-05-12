@@ -1,0 +1,122 @@
+{
+    "munsyids": [
+        {
+            "id": 1,
+            "name": "Raihan",
+            "country": "Malaysia",
+            "genre": "Traditional Nasyid",
+            "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80",
+            "voice_type": "Tenor",
+            "characteristics": "Suara merdu dengan teknik harmonisasi khas Malaysia. Vokal yang menenangkan dan penuh kekhusyukan.",
+            "badge": "Legenda Nasyid Nusantara",
+            "embedding": [0.23, 0.45, 0.67, 0.12, 0.89, 0.34, 0.56, 0.78, 0.91, 0.15, 0.42, 0.63, 0.28, 0.54, 0.76, 0.38, 0.61, 0.83, 0.19, 0.47]
+        },
+        {
+            "id": 2,
+            "name": "Maher Zain",
+            "country": "Sweden/Lebanon",
+            "genre": "Contemporary Nasyid",
+            "photo": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80",
+            "voice_type": "Baritone",
+            "characteristics": "Vokal internasional dengan sentuhan Timur Tengah. Suara dalam dan emosional yang menyentuh hati.",
+            "badge": "Suara Internasional",
+            "embedding": [0.31, 0.52, 0.74, 0.18, 0.95, 0.41, 0.63, 0.85, 0.97, 0.22, 0.49, 0.70, 0.35, 0.61, 0.83, 0.45, 0.68, 0.90, 0.26, 0.54]
+        },
+        {
+            "id": 3,
+            "name": "Sabyan Gambus",
+            "country": "Indonesia",
+            "genre": "Pop Nasyid",
+            "photo": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80",
+            "voice_type": "Soprano",
+            "characteristics": "Vokal lembut dan jernih khas generasi milenial. Gaya modern dengan nuansa tradisional.",
+            "badge": "Fenomena Viral",
+            "embedding": [0.18, 0.39, 0.61, 0.08, 0.82, 0.28, 0.50, 0.72, 0.84, 0.09, 0.36, 0.57, 0.22, 0.48, 0.70, 0.32, 0.55, 0.77, 0.13, 0.41]
+        },
+        {
+            "id": 4,
+            "name": "Snada",
+            "country": "Indonesia",
+            "genre": "Acapella Nasyid",
+            "photo": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80",
+            "voice_type": "Tenor",
+            "characteristics": "Master harmonisasi acapella Indonesia. Teknik vokal tinggi dengan aransemen kompleks.",
+            "badge": "Raja Acapella",
+            "embedding": [0.27, 0.48, 0.70, 0.15, 0.92, 0.37, 0.59, 0.81, 0.93, 0.18, 0.45, 0.66, 0.31, 0.57, 0.79, 0.41, 0.64, 0.86, 0.22, 0.50]
+        },
+        {
+            "id": 5,
+            "name": "Opick",
+            "country": "Indonesia",
+            "genre": "Sufi Nasyid",
+            "photo": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&q=80",
+            "voice_type": "Baritone",
+            "characteristics": "Vokal dalam dan penuh penghayatan. Gaya sufi yang membawa ketenangan spiritual.",
+            "badge": "Penyejuk Hati",
+            "embedding": [0.35, 0.56, 0.78, 0.22, 0.99, 0.45, 0.67, 0.89, 0.98, 0.25, 0.52, 0.73, 0.38, 0.64, 0.86, 0.48, 0.71, 0.93, 0.29, 0.57]
+        },
+        {
+            "id": 6,
+            "name": "Ustaz Jefri Al-Buchori",
+            "country": "Indonesia",
+            "genre": "Religi Pop",
+            "photo": "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80",
+            "voice_type": "Baritone",
+            "characteristics": "Suara baritone yang menenangkan dan penuh kehangatan. Karakter vokal yang sangat khas.",
+            "badge": "Suara Langit",
+            "embedding": [0.33, 0.54, 0.76, 0.20, 0.97, 0.43, 0.65, 0.87, 0.96, 0.23, 0.50, 0.71, 0.36, 0.62, 0.84, 0.46, 0.69, 0.91, 0.27, 0.55]
+        },
+        {
+            "id": 7,
+            "name": "Haddad Alwi",
+            "country": "Indonesia",
+            "genre": "Nasyid Anak",
+            "photo": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80",
+            "voice_type": "Tenor",
+            "characteristics": "Vokal ringan dan ceria. Karakteristik suara yang ramah dan mudah didengar segala usia.",
+            "badge": "Idola Anak Indonesia",
+            "embedding": [0.21, 0.42, 0.64, 0.10, 0.85, 0.31, 0.53, 0.75, 0.87, 0.12, 0.39, 0.60, 0.25, 0.51, 0.73, 0.35, 0.58, 0.80, 0.16, 0.44]
+        },
+        {
+            "id": 8,
+            "name": "Wali Band",
+            "country": "Indonesia",
+            "genre": "Pop Religi",
+            "photo": "https://images.unsplash.com/photo-1507591064344-4c6ce005b128?w=400&q=80",
+            "voice_type": "Tenor",
+            "characteristics": "Vokal energik dengan gaya pop modern. Suara yang catchy dan mudah diingat.",
+            "badge": "Hits Maker",
+            "embedding": [0.25, 0.46, 0.68, 0.14, 0.91, 0.35, 0.57, 0.79, 0.91, 0.16, 0.43, 0.64, 0.29, 0.55, 0.77, 0.39, 0.62, 0.84, 0.20, 0.48]
+        }
+    ],
+    "sample_songs": [
+        {
+            "id": 1,
+            "title": "Demi Masa",
+            "artist": "Raihan",
+            "duration": "20 detik",
+            "lyrics": "Demi masa, demi masa... Manusia itu dalam kerugian..."
+        },
+        {
+            "id": 2,
+            "title": "Ya Nabi Salam",
+            "artist": "Maher Zain",
+            "duration": "15 detik",
+            "lyrics": "Ya Nabi salam alayka... Ya Rasul salam alayka..."
+        },
+        {
+            "id": 3,
+            "title": "Deen Assalam",
+            "artist": "Sabyan Gambus",
+            "duration": "20 detik",
+            "lyrics": "Deen as-salaam... Agama damai, penuh cinta kasih..."
+        },
+        {
+            "id": 4,
+            "title": "Tombo Ati",
+            "artist": "Opick",
+            "duration": "15 detik",
+            "lyrics": "Tombo ati iku limo perkarane... Kaping pisan moco Quran..."
+        }
+    ]
+}
